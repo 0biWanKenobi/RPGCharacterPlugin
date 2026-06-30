@@ -1,5 +1,5 @@
 import {Plugin} from 'obsidian';
-import {DEFAULT_SETTINGS, PluginSettings, SettingTab} from "./settings";
+import {DEFAULT_SETTINGS, PluginSettings, SettingTab} from "./settings.svelte";
 import "./styles.css"
 import "rpg_shared/styles.css"
 

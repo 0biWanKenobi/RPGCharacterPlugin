@@ -19,34 +19,4 @@ body {
 	--group-border-radius: 30px;
 }
 
-.rpg-settings-title * {
-	font-size: 20px !important;
-}
 
-.plugin-setting-group {
-	border: 1px solid var(--border-color);
-	border-radius: var(--group-border-radius);
-	padding: 10px 3px 3px;
-}
-
-.plugin-settings-dm-gallery {
-	display: flex;
-	flex-direction: row;
-	gap: 1em;
-	margin-bottom: 20px;
-	.plugin-settings-dm-gallery-item {
-		width: 100px;
-		height: 100px;
-		border: 1px solid var(--border-color);
-		border-radius: 5px;
-		padding: 10px;
-		word-break: break-word;
-		position: relative;
-		.icon {
-			position: absolute;
-			top: 4px;
-			right: 4px;
-			cursor: pointer;
-		}
-	}
-}

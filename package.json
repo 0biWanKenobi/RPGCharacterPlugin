@@ -10,6 +10,8 @@
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
 		"start_test_server": "vite test --host 127.0.0.1 --port 5173 --strictPort --open",
 		"lint": "eslint .",
+		"knip": "knip",
+		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"yalc:add:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} add rpg_shared",
 		"yalc:update:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} update rpg_shared",
 		"yalc:remove:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} remove rpg_shared"
@@ -18,19 +20,23 @@
 	"license": "0-BSD",
 	"devDependencies": {
 		"@eslint/js": "9.30.1",
+		"@jsrob/svelte-portal": "^0.2.1",
+		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@types/node": "^20.17.0",
 		"eslint-plugin-obsidianmd": "0.1.9",
 		"globals": "14.0.0",
 		"jiti": "2.6.1",
+		"knip": "^6.23.0",
+		"rollup-plugin-sourcemaps": "^0.6.3",
+		"svelte": "^5.56.4",
+		"svelte-check": "^4.7.1",
 		"tslib": "2.4.0",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.58.2",
-		"vite": "^6.2.0"
+		"vite": "^8.1.0"
 	},
 	"dependencies": {
-		"@preact/signals": "^2.8.1",
 		"obsidian": "1.12.3",
-		"peerjs": "^1.5.5",
 		"rpg_shared": "file:.yalc/rpg_shared"
 	}
 }

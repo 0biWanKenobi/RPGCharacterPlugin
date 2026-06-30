@@ -6,6 +6,7 @@ export interface DungeonMasterSettings {
 	lastUpdated: Date;
 }
 
+/** @lintignore */
 export interface CharacterSettings {
 	id: string;
 	campaignId: string;
@@ -17,6 +18,7 @@ export interface CharacterSettings {
 	lastUpdated: Date;
 }
 
+/** @lintignore */
 export interface CampaignSettings {
 	id: string;
 	name: string;
