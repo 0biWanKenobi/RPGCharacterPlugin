@@ -1,7 +1,6 @@
 import {Plugin} from 'obsidian';
 import {DEFAULT_SETTINGS, PluginSettings, SettingTab} from "./settings.svelte";
 import "./styles.css"
-import "rpg_shared/styles.css"
 
 export default class RPGCharacterPlugin extends Plugin {
 	settings!: PluginSettings;

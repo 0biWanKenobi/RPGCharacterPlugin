@@ -1,6 +1,6 @@
 {
 	"name": "rpg-player-plugin",
-	"version": "v0.0.1-alpha",
+	"version": "0.0.2",
 	"description": "An Obsidian plugin to play RPG games with friends. This is the player plugin, which connects to the master plugin and receives game state updates.",
 	"main": "main.js",
 	"type": "module",
@@ -12,9 +12,9 @@
 		"lint": "eslint .",
 		"knip": "knip",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
-		"yalc:add:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} add rpg_shared",
-		"yalc:update:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} update rpg_shared",
-		"yalc:remove:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} remove rpg_shared"
+		"yalc:add:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} link @0biwankenobi/rpg-shared && ln -sfnT @0biwankenobi/rpg-shared node_modules/rpg_shared",
+		"yalc:update:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} update @0biwankenobi/rpg-shared",
+		"yalc:remove:shared": "${YALC_BIN:-$HOME/.local/bin/yalc} remove @0biwankenobi/rpg-shared"
 	},
 	"keywords": [],
 	"license": "0-BSD",
@@ -37,6 +37,6 @@
 	},
 	"dependencies": {
 		"obsidian": "1.12.3",
-		"rpg_shared": "file:.yalc/rpg_shared"
+		"rpg_shared": "npm:@0biwankenobi/rpg-shared@^0.0.7"
 	}
 }

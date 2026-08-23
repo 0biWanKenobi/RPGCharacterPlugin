@@ -22,53 +22,33 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: read
 
     steps:
       - name: Checkout player plugin
-        uses: actions/checkout@v6
-
-      - name: Use Node.js
-        uses: actions/setup-node@v6
+        uses: actions/checkout@v7
         with:
-          node-version: "24"
-          cache: "npm"
-          cache-dependency-path: |
-            package-lock.json
-            rpg_shared/package-lock.json
+          ref: ${{ inputs.tag_name || github.ref }}
 
-      - name: Checkout shared package
-        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          repository: 0biWanKenobi/rpg_shared
-          path: rpg_shared
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: "@0biwankenobi"
+          cache: npm
 
-      - name: Install Yalc
-        run: npm install --global yalc
-
-      - name: Install shared dependencies
-        working-directory: rpg_shared
+      - name: Install dependencies
         run: npm ci
-
-      - name: Build shared dependencies
-        working-directory: rpg_shared
-        run: npm run build
-      
-      - name: Publish shared package to Yalc
-        working-directory: rpg_shared
-        run: yalc publish
-
-      - name: Link shared package into player plugin
-        run: yalc add rpg_shared
-
-      - name: Install player dependencies
-        run: npm install
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
 
       - name: Build
-        run: npm run build # Ensure this script outputs main.js to your root
+        run: npm run build
 
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag_name }}
           target_commitish: ${{ github.ref_type == 'tag' && '' || inputs.target_commitish }}
