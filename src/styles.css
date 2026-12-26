@@ -79,6 +79,28 @@ body {
 	box-shadow: none;
 }
 
+/* A sheet dialog follows the sheet theme, so Obsidian's own control styles must too:
+   here the library's --ui-* tokens come from the sheet. */
+.rbb-dialog {
+	--interactive-normal: var(--ui-bg-panel);
+	--interactive-hover: var(--ui-bg-hover);
+	--text-normal: var(--ui-text);
+	--text-muted: var(--ui-text-muted);
+	--text-faint: var(--ui-text-faint);
+	--background-modifier-form-field: var(--ui-bg-panel);
+	--background-modifier-border: var(--ui-border-control);
+	--background-modifier-border-focus: var(--ui-focus);
+}
+
+.rbb-dialog button {
+	border: 1px solid var(--ui-border-control);
+}
+
+.rbb-dialog button.primary:not(.rbb-dialog-button) {
+	background: var(--ui-accent);
+	color: var(--ui-text-on-accent);
+}
+
 .sheet-content .custom-cb:checked::after {
 	content: none;
 }
