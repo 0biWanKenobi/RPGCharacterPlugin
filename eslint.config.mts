@@ -20,7 +20,8 @@ export default tseslint.config(
 						'eslint.config.js',
 						'manifest.json',
 						'test/server.ts',
-						'vite.config.mts'
+						'vite.config.mts',
+						'wasmInline.ts'
 					]
 				},
 				tsconfigRootDir: import.meta.dirname
