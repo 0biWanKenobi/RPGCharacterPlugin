@@ -20,3 +20,65 @@ body {
 }
 
 
+
+/* Editor UI tokens of reactiveblockbuilder, taken from the active Obsidian theme.
+   On body, not :root: that is where Obsidian defines its colors. */
+body {
+	--ui-bg: var(--background-primary);
+	--ui-bg-panel: var(--background-secondary);
+	--ui-bg-sunken: var(--background-primary-alt);
+	--ui-bg-hover: var(--background-modifier-hover);
+	--ui-backdrop: var(--background-modifier-cover);
+	--ui-shadow: #000;
+
+	--ui-text: var(--text-normal);
+	--ui-text-muted: var(--text-muted);
+	--ui-text-faint: var(--text-muted); /* readable text; Obsidian's faint is for disabled */
+	--ui-text-accent: var(--text-accent);
+
+	--ui-accent: var(--interactive-accent);
+	--ui-text-on-accent: var(--text-on-accent);
+	--ui-focus: var(--background-modifier-border-focus);
+	--ui-highlight: var(--interactive-accent);
+	--ui-border: var(--background-modifier-border);
+	--ui-border-control: var(--background-modifier-border-hover);
+
+	--ui-danger: var(--text-error);
+	--ui-danger-bg: color-mix(in srgb, var(--text-error) 15%, transparent);
+	--ui-danger-border: var(--text-error);
+
+	--ui-radius-s: var(--radius-s);
+	--ui-radius-m: var(--radius-m);
+	--ui-radius-l: var(--radius-l);
+	--ui-radius-xl: var(--radius-xl);
+}
+
+.workspace-leaf-content .rpg-sheet-panel {
+	padding: 0;
+}
+
+/* Tabs have `contain: strict`, which would offset the canvas's position: fixed
+   drag handles and context menu anchor by the tab's own position. */
+.workspace-leaf:has(> [data-type="rpg-character-sheet"]) {
+	contain: none !important; /* Obsidian's rule is !important too */
+}
+
+/* Obsidian turns every aria-label into a tooltip; the library shows its own. */
+.rpg-sheet-panel,
+.sheet-content,
+.rbb-dialog,
+.ui-dialog {
+	--no-tooltip: true;
+}
+
+/* Obsidian's look for controls, removed where the library has its own. */
+.rpg-sheet-panel button,
+.sheet-content button,
+.rbb-dialog button,
+.ui-dialog button {
+	box-shadow: none;
+}
+
+.sheet-content .custom-cb:checked::after {
+	content: none;
+}
