@@ -79,6 +79,68 @@ body {
 	box-shadow: none;
 }
 
+/* On mobile a sheet dialog fills an Obsidian modal; its own body scrolls, not the modal. */
+.rpg-sheet-modal {
+	padding-top: 0;
+	padding-inline: 0;
+}
+
+/* The dialog has its own title, which shares its row with Obsidian's close button. */
+.rpg-sheet-modal .modal-header {
+	display: none;
+}
+
+.rpg-sheet-modal .dialog-header {
+	min-height: 68px;
+	padding-inline-end: 72px;
+}
+
+.rpg-sheet-modal .modal-content {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+}
+
+/* Obsidian leaves room for the keyboard only in sidebars, and lets a modal outgrow it. */
+.modal-container:has(> .rpg-sheet-modal) {
+	bottom: var(--keyboard-height, 0px);
+}
+
+.modal-container > .rpg-sheet-modal {
+	--inset-top: var(--safe-area-inset-top, 0px);
+	--inset-bottom: max(0px, var(--safe-area-inset-bottom, 0px) - var(--keyboard-height, 0px));
+	margin-block: var(--inset-top) var(--inset-bottom);
+	max-height: calc(100% - var(--inset-top) - var(--inset-bottom));
+}
+
+/* On phones dialogs fill the screen; confirmations, the ones with an icon, stay cards. */
+.is-phone .modal-container > .rpg-sheet-modal:not(:has(.ui-dialog-icon, .rbb-dialog-icon)) {
+	width: 100%;
+	max-width: 100%;
+	height: 100%;
+	max-height: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+
+	.modal-header-button {
+		top: calc(var(--inset-top) + 12px);
+	}
+
+	/* The bars' space belongs to the header and actions, to show their background. */
+	.dialog-header {
+		min-height: calc(var(--inset-top) + 68px);
+		padding-top: calc(var(--inset-top) + 12px);
+		padding-bottom: 12px;
+	}
+
+	.dialog-actions {
+		padding-bottom: calc(var(--inset-bottom) + 16px);
+	}
+}
+
 /* A sheet dialog follows the sheet theme, so Obsidian's own control styles must too:
    here the library's --ui-* tokens come from the sheet. */
 .rbb-dialog {

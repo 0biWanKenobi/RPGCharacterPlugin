@@ -51,7 +51,7 @@ export function registerCharacterSheet(plugin: Plugin) {
 		title: "Sheet blocks",
 		icon: "blocks",
 		activeSheet,
-		mount: (target, session) => mountWithSheet(LeftSidebar, target, session, {
+		mount: (target, session) => mountWithSheet(plugin.app, LeftSidebar, target, session, {
 			saveBehavior: "ask" as const,
 			library,
 			repository,
@@ -65,7 +65,7 @@ export function registerCharacterSheet(plugin: Plugin) {
 		title: "Sheet inspector",
 		icon: "sliders-horizontal",
 		activeSheet,
-		mount: (target, session) => mountWithSheet(RightSidebar, target, session, {}),
+		mount: (target, session) => mountWithSheet(plugin.app, RightSidebar, target, session, {}),
 	}));
 	plugin.registerExtensions([SHEET_EXTENSION], SHEET_VIEW);
 

@@ -1,8 +1,10 @@
 import { getSchema, type Editor } from "@tiptap/core";
+import { Platform, type App } from "obsidian";
 import {
 	createSheet,
 	createSheetEditor,
 	createSheetExtensions,
+	setDialogHost,
 	setSheet,
 	setSheetEditor,
 	setViewState,
@@ -10,6 +12,7 @@ import {
 	ViewState,
 } from "reactiveblockbuilder";
 import { mount, type Component } from "svelte";
+import { modalHost } from "./modalHost";
 import { serializeSheet, type SheetData } from "./sheetFile";
 
 /** One open character sheet: what its tab and both sidebars share. */
@@ -52,6 +55,7 @@ export class SheetSession {
 
 /** Mounts a component with the context the library's components read. */
 export function mountWithSheet<P extends Record<string, unknown>>(
+	app: App,
 	component: Component<P>,
 	target: HTMLElement,
 	session: SheetSession,
@@ -61,6 +65,7 @@ export function mountWithSheet<P extends Record<string, unknown>>(
 		setSheet(session.sheet);
 		setSheetEditor(session.editor);
 		setViewState(session.viewState);
+		if (Platform.isMobile) setDialogHost(modalHost(app));
 		return component(internals, componentProps);
 	};
 	return mount(withContext, { target, props });
