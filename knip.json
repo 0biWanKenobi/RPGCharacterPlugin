@@ -6,6 +6,6 @@
   "entry": [
     "src/settings.svelte.{js,ts,tsx}"
   ],
-  "ignoreBinaries": ["yalc", "eslint"],
+  "ignoreBinaries": ["eslint"],
   "ignoreDependencies": ["@jsrob/svelte-portal"]
 }
