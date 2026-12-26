@@ -1,34 +1,31 @@
 import { getSchema, type Editor } from "@tiptap/core";
 import {
+	createSheet,
 	createSheetEditor,
 	createSheetExtensions,
-	initSheet,
+	setSheet,
 	setSheetEditor,
 	setViewState,
-	sheet,
+	type Sheet,
 	ViewState,
 } from "reactiveblockbuilder";
 import { mount, type Component } from "svelte";
 import { serializeSheet, type SheetData } from "./sheetFile";
 
-// The library keeps formulas in one module-level object, so a second open
-// character would overwrite the first one's.
-let open: SheetSession | null = null;
-
 /** One open character sheet: what its tab and both sidebars share. */
 export class SheetSession {
+	readonly sheet: Sheet;
 	readonly editor: Editor;
 	readonly viewState = new ViewState();
 	#stopTracking: () => void;
 
 	constructor(data: SheetData, onChange: () => void) {
-		if (open) throw new Error("Only one character sheet can be open at a time for now.");
+		this.sheet = createSheet(data.formulas);
 
 		// Tiptap silently drops content it doesn't know; fail instead, to protect the file.
-		getSchema(createSheetExtensions(sheet, this.viewState)).nodeFromJSON(data.document).check();
+		getSchema(createSheetExtensions(this.sheet, this.viewState)).nodeFromJSON(data.document).check();
 
-		initSheet(data.formulas);
-		this.editor = createSheetEditor(this.viewState, data.document);
+		this.editor = createSheetEditor(this.sheet, this.viewState, data.document);
 		this.editor.on("transaction", ({ transaction }) => {
 			if (transaction.docChanged) onChange();
 		});
@@ -36,22 +33,20 @@ export class SheetSession {
 		let loaded = false;
 		this.#stopTracking = $effect.root(() => {
 			$effect(() => {
-				$state.snapshot(sheet); // reads every formula, so any edit reruns this
+				$state.snapshot(this.sheet); // reads every formula, so any edit reruns this
 				if (loaded) onChange();
 				loaded = true;
 			});
 		});
-		open = this;
 	}
 
 	serialize(): string {
-		return serializeSheet($state.snapshot(sheet), this.editor.getJSON());
+		return serializeSheet($state.snapshot(this.sheet), this.editor.getJSON());
 	}
 
 	destroy() {
 		this.#stopTracking();
 		this.editor.destroy();
-		if (open === this) open = null;
 	}
 }
 
@@ -63,6 +58,7 @@ export function mountWithSheet<P extends Record<string, unknown>>(
 	props: P,
 ) {
 	const withContext: Component<P> = (internals, componentProps) => {
+		setSheet(session.sheet);
 		setSheetEditor(session.editor);
 		setViewState(session.viewState);
 		return component(internals, componentProps);

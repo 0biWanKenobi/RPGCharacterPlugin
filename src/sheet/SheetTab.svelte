@@ -1,11 +1,5 @@
 <script lang="ts">
-	import {
-		dialogState,
-		FormulaSelector,
-		formulaSelector,
-		SheetCanvas,
-		Switch,
-	} from "reactiveblockbuilder";
+	import { FormulaSelector, SheetCanvas, Switch } from "reactiveblockbuilder";
 	import type { SheetSession } from "./sheetSession.svelte";
 
 	let { session, onViewProperties }: {
@@ -35,9 +29,9 @@
 <SheetCanvas {designTool} {onViewProperties} />
 
 <!-- Blocks ask for these; the host decides where they render. -->
-{@render dialogState.ui?.()}
-{#if formulaSelector.current}
-	<FormulaSelector editor={session.editor} {...formulaSelector.current} />
+{@render viewState.dialog?.()}
+{#if viewState.formulaRequest}
+	<FormulaSelector editor={session.editor} {...viewState.formulaRequest} />
 {/if}
 
 <style>
