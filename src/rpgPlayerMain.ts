@@ -1,5 +1,6 @@
 import {Plugin} from 'obsidian';
 import {DEFAULT_SETTINGS, PluginSettings, SettingTab} from "./settings.svelte";
+import { registerCharacterSheet } from "./sheet";
 import "./styles.css"
 
 export default class RPGCharacterPlugin extends Plugin {
@@ -11,6 +12,8 @@ export default class RPGCharacterPlugin extends Plugin {
 
 		// This adds a settings tab so the user can configure various aspects of the plugin
 		this.addSettingTab(new SettingTab(this.app, this));
+
+		registerCharacterSheet(this);
 	}
 
 	onunload() {
