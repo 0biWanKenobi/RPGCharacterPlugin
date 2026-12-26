@@ -7,5 +7,5 @@
     "src/settings.svelte.{js,ts,tsx}"
   ],
   "ignoreBinaries": ["eslint"],
-  "ignoreDependencies": ["@jsrob/svelte-portal"]
+  "ignoreDependencies": ["@jsrob/svelte-portal", "@0biwankenobi/dice-wasm"]
 }
