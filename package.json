@@ -29,7 +29,7 @@
 		"globals": "14.0.0",
 		"jiti": "2.6.1",
 		"knip": "^6.23.0",
-		"reactiveblockbuilder": "https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.2.1/reactiveblockbuilder-0.2.1.tgz",
+		"reactiveblockbuilder": "https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.3.0/reactiveblockbuilder-0.3.0.tgz",
 		"svelte": "^5.56.4",
 		"svelte-check": "^4.7.1",
 		"tslib": "2.4.0",

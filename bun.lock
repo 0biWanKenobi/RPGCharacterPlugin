@@ -20,7 +20,7 @@
         "globals": "14.0.0",
         "jiti": "2.6.1",
         "knip": "^6.23.0",
-        "reactiveblockbuilder": "https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.2.1/reactiveblockbuilder-0.2.1.tgz",
+        "reactiveblockbuilder": "https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.3.0/reactiveblockbuilder-0.3.0.tgz",
         "svelte": "^5.56.4",
         "svelte-check": "^4.7.1",
         "tslib": "2.4.0",
@@ -843,7 +843,7 @@
 
     "react-is": ["react-is@16.13.1", "", {}, "sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ=="],
 
-    "reactiveblockbuilder": ["reactiveblockbuilder@https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.2.1/reactiveblockbuilder-0.2.1.tgz", { "dependencies": { "@0biwankenobi/dice-wasm": "https://github.com/0biWanKenobi/dice-wasm/releases/download/v0.2.1/dice-wasm-v0.2.1.tgz", "@codemirror/lang-css": "^6.3.1", "@codemirror/lang-json": "^6.0.2", "@tiptap/core": "^3.35.0", "@tiptap/extension-document": "^3.35.0", "@tiptap/extension-text": "^3.35.0", "@tiptap/pm": "^3.35.0", "codemirror": "^6.0.2", "jszip": "^3.10.2", "mathjs": "^15.2.0", "prettier": "^3.10.1" }, "peerDependencies": { "svelte": "^5.0.0" } }, "sha512-58+jlVbxMTh3LljG2VdwewL7sBdTysUBVKq4MKInACE3FRu9PeaRV2oYdyP1LvbRvhXqOufQkgCaR+M7yIWiTA=="],
+    "reactiveblockbuilder": ["reactiveblockbuilder@https://github.com/0biWanKenobi/ReactiveBlockBuilder/releases/download/v0.3.0/reactiveblockbuilder-0.3.0.tgz", { "dependencies": { "@0biwankenobi/dice-wasm": "https://github.com/0biWanKenobi/dice-wasm/releases/download/v0.2.1/dice-wasm-v0.2.1.tgz", "@codemirror/lang-css": "^6.3.1", "@codemirror/lang-json": "^6.0.2", "@tiptap/core": "^3.35.0", "@tiptap/extension-document": "^3.35.0", "@tiptap/extension-text": "^3.35.0", "@tiptap/pm": "^3.35.0", "codemirror": "^6.0.2", "jszip": "^3.10.2", "mathjs": "^15.2.0", "prettier": "^3.10.1" }, "peerDependencies": { "svelte": "^5.0.0" }, "hasInstallScript": true }, "sha512-dO4zNjmyCILYiaJYmhRd5xS1yhakDq9KuKziG6XoUZwDDZB2mWSq3F3aj6hUt9zO/kA8C5DNQa35kRIe8S78dA=="],
 
     "readable-stream": ["readable-stream@2.3.8", "", { "dependencies": { "core-util-is": "~1.0.0", "inherits": "~2.0.3", "isarray": "~1.0.0", "process-nextick-args": "~2.0.0", "safe-buffer": "~5.1.1", "string_decoder": "~1.1.1", "util-deprecate": "~1.0.1" } }, "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA=="],
 
