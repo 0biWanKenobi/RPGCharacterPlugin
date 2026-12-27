@@ -42,6 +42,7 @@ export class SheetView extends TextFileView {
 		try {
 			this.session = new SheetSession(parseSheet(data), () => this.requestSave());
 			this.#component = mountWithSheet(this.app, SheetTab, this.contentEl, this.session, {
+				view: this,
 				session: this.session,
 				onViewProperties: this.#onViewProperties,
 			});

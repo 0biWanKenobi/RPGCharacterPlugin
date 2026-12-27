@@ -63,6 +63,50 @@ body {
 	contain: none !important; /* Obsidian's rule is !important too */
 }
 
+/* The sheet's toolbar and canvas bring their own spacing, so the toolbar can stick to the edges. */
+.workspace-leaf-content[data-type="rpg-character-sheet"] > .view-content {
+	padding: 0;
+}
+
+/* A phone's scrollbar would keep the sheet from the full width. */
+.is-phone .workspace-leaf-content[data-type="rpg-character-sheet"] > .view-content::-webkit-scrollbar {
+	display: none;
+}
+
+/* As in notes, the sheet scrolls behind Obsidian's header, so hiding the header leaves no gap. */
+.is-phone .workspace-leaf-content[data-type="rpg-character-sheet"] > .view-content {
+	margin-top: 0;
+	padding-top: var(--view-top-spacing);
+}
+
+/* Keeps the header above the sheet's toolbar (30), whose background reaches behind it. */
+.is-phone .workspace-leaf-content[data-type="rpg-character-sheet"] > .view-header {
+	z-index: 31;
+}
+
+/* Full screen: only the status bar stays, and the sheet starts below it. */
+.is-phone .workspace-leaf-content[data-type="rpg-character-sheet"] > .view-content.is-fullscreen {
+	margin-top: var(--safe-area-inset-top, 0px);
+	padding-top: 0;
+}
+
+.workspace-leaf-content[data-type="rpg-character-sheet"]:has(> .is-fullscreen) > .view-header,
+body:has(> .rpg-sheet-cover) .mobile-navbar {
+	display: none;
+}
+
+/* Obsidian fades the bottom edge behind its buttons, which are hidden. */
+body:has(> .rpg-sheet-cover) .mod-root {
+	--view-bottom-fade-mask: none;
+}
+
+/* Marks the whole screen as covered, without blocking touches. */
+.rpg-sheet-cover {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+}
+
 /* Obsidian turns every aria-label into a tooltip; the library shows its own. */
 .rpg-sheet-panel,
 .sheet-content,
